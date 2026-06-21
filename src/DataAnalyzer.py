@@ -72,31 +72,31 @@ class DataAnalyzer:
         return explanations
     
     
-    def visualize_goal(self, summary: dict, goals: list) -> list:
+    # def visualize_goal(self, summary: dict, goals: list) -> list:
         
-        all_charts = []
+    #     all_charts = []
         
-        for i, goal in enumerate(goals, start=1):
-            self.logger.info(f"Visualizing Goal No. {i}...")
-            try:
-                charts = self.lida.visualize(
-                    summary=summary, 
-                    goal=goal, 
-                    library="plotly",
-                    textgen_config=self.textgen_config
-                )
-                if charts:
-                    self.logger.info(f"Charts for Goal No. {i}:")
-                    for chart in charts:
-                        # print(chart)
-                        explanations = self.explain_goal(chart)
-                        all_charts.append(chart)
-                else:
-                    self.logger.info(f"No charts generated for Goal No. {i}.")
-            except Exception as e:
-                self.logger.info(f"Error visualizing Goal No. {i}: {e}")
+    #     for i, goal in enumerate(goals, start=1):
+    #         self.logger.info(f"Visualizing Goal No. {i}...")
+    #         try:
+    #             charts = self.lida.visualize(
+    #                 summary=summary, 
+    #                 goal=goal, 
+    #                 library="plotly",
+    #                 textgen_config=self.textgen_config
+    #             )
+    #             if charts:
+    #                 self.logger.info(f"Charts for Goal No. {i}:")
+    #                 for chart in charts:
+    #                     # print(chart)
+    #                     explanations = self.explain_goal(chart)
+    #                     all_charts.append(chart)
+    #             else:
+    #                 self.logger.info(f"No charts generated for Goal No. {i}.")
+    #         except Exception as e:
+    #             self.logger.info(f"Error visualizing Goal No. {i}: {e}")
         
-        return all_charts
+    #     return all_charts
     
     
  

@@ -4,6 +4,7 @@ from pprint import pprint
 
 from src.DataProcessor import load_data_from_xml, preprocess_data, show_data_info
 from src.DataAnalyzer import DataAnalyzer
+from src.ChartGenerator import ChartGenerator
 from src.Settings import settings
 from src.logger import Logger
 
@@ -24,6 +25,8 @@ def main():
     df = preprocess_data(df_raw)
     show_data_info(df)
 
+    generator = ChartGenerator(logger=logger, df=df)
+
     # goals settings:
     total_goals = 10
     persona = "An Operationn Manager who monitors overall situation of a funding scheme"
@@ -39,7 +42,11 @@ def main():
     
     # visualize the first goal.
     # charts = analyzer.visualize_goal(summary=summary, goals=goals)
-
+    
+    for i, goal in enumerate(goals, start=1):
+        response = generator.generate_chart(goal=goal.question)
+        logger.info(f"Goal No. {i}: {response}")
+        logger.info("\n")
 
 # program entry point.
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 from pandasai import SmartDataframe
-from pandasai.llm.base import LLM
+from pandasai_litellm.litellm import LiteLLM
 import pandas as pd
 
 from src.logger import Logger
@@ -13,9 +13,15 @@ class ChartGenerator:
         self.logger = logger
 
         # setup llm for pandas AI.
-        self.ollama_llm = LLM(
-            api_base=settings.openai_api_base, 
-            model=settings.model_name
+        # self.ollama_llm = LocalLLM(
+        #     api_base=settings.openai_api_base, 
+        #     model=settings.model_name,
+        #     api_key=settings.openai_api_key
+        # )
+        
+        self.ollama_llm = LiteLLM(
+            model="ollama/qwen2.5:7b",
+            
         )
         self.sdf = SmartDataframe(
             df=df,
